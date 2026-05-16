@@ -74,3 +74,33 @@ export const getSessionLogDetail = async (id) => {
   const response = await api.get(`/logs/${id}`)
   return response.data
 }
+
+export const getFirewallStatus = async (connectionId) => {
+  const response = await api.get(`/ip-management/${connectionId}/status`)
+  return response.data
+}
+
+export const addIPRule = async (connectionId, ruleData) => {
+  const response = await api.post(`/ip-management/${connectionId}/rules`, ruleData)
+  return response.data
+}
+
+export const removeIPRule = async (connectionId, ruleData) => {
+  const response = await api.delete(`/ip-management/${connectionId}/rules`, { data: ruleData })
+  return response.data
+}
+
+export const bulkAddIPRules = async (connectionId, requestData) => {
+  const response = await api.post(`/ip-management/${connectionId}/bulk`, requestData)
+  return response.data
+}
+
+export const getSSHLogs = async (connectionId, lines = 100) => {
+  const response = await api.get(`/ip-management/${connectionId}/logs?lines=${lines}`)
+  return response.data
+}
+
+export const blockAllSSHExceptWhitelist = async (connectionId, whitelistIPs) => {
+  const response = await api.post(`/ip-management/${connectionId}/whitelist-only`, whitelistIPs)
+  return response.data
+}
