@@ -104,3 +104,25 @@ export const blockAllSSHExceptWhitelist = async (connectionId, whitelistIPs) => 
   const response = await api.post(`/ip-management/${connectionId}/whitelist-only`, whitelistIPs)
   return response.data
 }
+
+export const getAllServersWhitelistStatus = async () => {
+  const response = await api.get('/whitelist/servers-status')
+  return response.data
+}
+
+export const batchAddWhitelist = async (whitelistData) => {
+  const response = await api.post('/whitelist/batch-add', whitelistData)
+  return response.data
+}
+
+export const batchRemoveWhitelist = async (whitelistData) => {
+  const response = await api.post('/whitelist/batch-remove', whitelistData)
+  return response.data
+}
+
+export const enableWhitelistModeForServers = async (connectionIds, whitelistIPs) => {
+  const response = await api.post('/whitelist/enable-whitelist-mode', whitelistIPs, {
+    params: { connection_ids: connectionIds.join(',') }
+  })
+  return response.data
+}

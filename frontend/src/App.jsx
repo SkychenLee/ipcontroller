@@ -7,6 +7,7 @@ import ConnectionList from './components/ConnectionList'
 import Terminal from './components/Terminal'
 import SessionLogs from './components/SessionLogs'
 import IPManagement from './components/IPManagement'
+import WhitelistManagement from './components/WhitelistManagement'
 import { checkAuth } from './services/api'
 
 function App() {
@@ -51,6 +52,7 @@ function App() {
           >
             <Route index element={<ConnectionList />} />
             <Route path="connections" element={<ConnectionList />} />
+            <Route path="whitelist" element={<WhitelistManagement />} />
             <Route path="ip-management" element={<IPManagement />} />
             <Route path="terminal/:id" element={<Terminal />} />
             <Route path="logs" element={<SessionLogs />} />

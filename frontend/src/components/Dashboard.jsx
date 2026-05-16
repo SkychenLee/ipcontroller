@@ -1,6 +1,6 @@
 import React from 'react'
 import { Layout, Menu, Dropdown, Avatar } from 'antd'
-import { UserOutlined, LogoutOutlined, ApiOutlined, FileTextOutlined, SecurityOutlined } from '@ant-design/icons'
+import { UserOutlined, LogoutOutlined, ApiOutlined, FileTextOutlined, SecurityOutlined, SafetyOutlined } from '@ant-design/icons'
 import { useNavigate, useLocation, Outlet } from 'react-router-dom'
 import { logout } from '../services/api'
 
@@ -27,6 +27,11 @@ function Dashboard({ onLogout }) {
       label: 'SSH连接管理',
     },
     {
+      key: '/whitelist',
+      icon: <SafetyOutlined />,
+      label: '统一白名单管理',
+    },
+    {
       key: '/ip-management',
       icon: <SecurityOutlined />,
       label: 'IP防火墙管理',
@@ -51,6 +56,9 @@ function Dashboard({ onLogout }) {
     const path = location.pathname
     if (path.includes('/terminal')) {
       return '/connections'
+    }
+    if (path.includes('/whitelist')) {
+      return '/whitelist'
     }
     if (path.includes('/ip-management')) {
       return '/ip-management'

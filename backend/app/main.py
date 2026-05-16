@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from .database import init_db
-from .api import auth, connections, terminal, logs, ip_management
+from .api import auth, connections, terminal, logs, ip_management, whitelist
 
 app = FastAPI(
     title="SSH Controller",
@@ -22,6 +22,7 @@ app.include_router(connections.router)
 app.include_router(terminal.router)
 app.include_router(logs.router)
 app.include_router(ip_management.router)
+app.include_router(whitelist.router)
 
 @app.on_event("startup")
 def startup_event():
